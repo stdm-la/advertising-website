@@ -3,31 +3,31 @@
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { getServiceBySlug } from '@/lib/services';
+import { getProductBySlug } from '@/lib/products';
 
-export default function ServicePage() {
+export default function ProductPage() {
   const params = useParams();
   const { language } = useLanguage();
   const slug = params?.slug as string;
 
-  const service = getServiceBySlug(slug, language);
+  const product = getProductBySlug(slug, language);
   const t = language === 'es'
     ? {
-        backToServices: 'Volver a Servicios',
+        backToProducts: 'Volver a Productos',
         ourFeatures: 'Nuestras Características',
         getQuote: 'Solicitar Cotización',
-        notFound: 'Servicio no encontrado',
-        notFoundDesc: 'El servicio que buscas no existe.',
+        notFound: 'Producto no encontrado',
+        notFoundDesc: 'El producto que buscas no existe.',
       }
     : {
-        backToServices: 'Back to Services',
+        backToProducts: 'Back to Products',
         ourFeatures: 'Our Features',
         getQuote: 'Get a Quote',
-        notFound: 'Service Not Found',
-        notFoundDesc: 'The service you are looking for does not exist.',
+        notFound: 'Product Not Found',
+        notFoundDesc: 'The product you are looking for does not exist.',
       };
 
-  if (!service) {
+  if (!product) {
     return (
       <div className="min-h-screen bg-white flex items-center justify-center">
         <div className="text-center">
@@ -37,7 +37,7 @@ export default function ServicePage() {
             href="/"
             className="inline-block bg-primary text-white px-6 py-3 rounded-full hover:bg-primary-dark transition-colors"
           >
-            {t.backToServices}
+            {t.backToProducts}
           </Link>
         </div>
       </div>
@@ -50,7 +50,7 @@ export default function ServicePage() {
       <section className="bg-gradient-to-br from-primary via-primary-light to-secondary text-white py-32 pt-40">
         <div className="container mx-auto px-4">
           <Link
-            href="/#services"
+            href="/#products"
             className="inline-flex items-center text-white/90 hover:text-white mb-6 transition-colors"
           >
             <svg
@@ -64,12 +64,12 @@ export default function ServicePage() {
             >
               <path d="M15 19l-7-7 7-7" />
             </svg>
-            {t.backToServices}
+            {t.backToProducts}
           </Link>
-          <div className="text-7xl mb-6">{service.icon}</div>
-          <h1 className="text-5xl md:text-6xl font-bold mb-6">{service.title}</h1>
+          <div className="text-7xl mb-6">{product.icon}</div>
+          <h1 className="text-5xl md:text-6xl font-bold mb-6">{product.title}</h1>
           <p className="text-xl md:text-2xl text-white/90 max-w-3xl">
-            {service.fullDescription}
+            {product.fullDescription}
           </p>
         </div>
       </section>
@@ -81,7 +81,7 @@ export default function ServicePage() {
             {t.ourFeatures}
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
-            {service.features.map((feature, index) => (
+            {product.features.map((feature, index) => (
               <div
                 key={index}
                 className="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition-shadow"
