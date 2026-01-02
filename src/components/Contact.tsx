@@ -1,8 +1,13 @@
 "use client";
 
 import { useState } from "react";
+import { useLanguage } from '@/contexts/LanguageContext';
+import { translations } from '@/lib/translations';
 
 export default function Contact() {
+  const { language } = useLanguage();
+  const t = translations[language];
+
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -14,7 +19,7 @@ export default function Contact() {
     e.preventDefault();
     // Handle form submission here
     console.log("Form submitted:", formData);
-    alert("Thank you for your message! We'll get back to you soon.");
+    alert(t.contact.form.success);
     setFormData({ name: "", email: "", company: "", message: "" });
   };
 
@@ -33,38 +38,38 @@ export default function Contact() {
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-12">
             <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-              Get In Touch
+              {t.contact.title}
             </h2>
             <p className="text-xl text-gray-600">
-              Ready to transform your brand? Let's start a conversation.
+              {t.contact.description}
             </p>
           </div>
 
           <div className="grid md:grid-cols-2 gap-12">
             <div>
               <h3 className="text-2xl font-bold text-gray-900 mb-6">
-                Contact Information
+                {t.contact.infoTitle}
               </h3>
               <div className="space-y-4">
                 <div className="flex items-start">
                   <div className="text-primary text-2xl mr-4">📍</div>
                   <div>
-                    <div className="font-semibold text-gray-900">Address</div>
-                    <div className="text-gray-600">123 Creative Street, Business District, NY 10001</div>
+                    <div className="font-semibold text-gray-900">{t.contact.address}</div>
+                    <div className="text-gray-600">{t.contact.addressValue}</div>
                   </div>
                 </div>
                 <div className="flex items-start">
                   <div className="text-primary text-2xl mr-4">📧</div>
                   <div>
-                    <div className="font-semibold text-gray-900">Email</div>
-                    <div className="text-gray-600">hello@creativeads.com</div>
+                    <div className="font-semibold text-gray-900">{t.contact.email}</div>
+                    <div className="text-gray-600">{t.contact.emailValue}</div>
                   </div>
                 </div>
                 <div className="flex items-start">
                   <div className="text-primary text-2xl mr-4">📞</div>
                   <div>
-                    <div className="font-semibold text-gray-900">Phone</div>
-                    <div className="text-gray-600">+1 (555) 123-4567</div>
+                    <div className="font-semibold text-gray-900">{t.contact.phone}</div>
+                    <div className="text-gray-600">{t.contact.phoneValue}</div>
                   </div>
                 </div>
               </div>
@@ -73,7 +78,7 @@ export default function Contact() {
             <form onSubmit={handleSubmit} className="space-y-6">
               <div>
                 <label htmlFor="name" className="block text-sm font-semibold text-gray-700 mb-2">
-                  Name
+                  {t.contact.form.name}
                 </label>
                 <input
                   type="text"
@@ -83,13 +88,13 @@ export default function Contact() {
                   onChange={handleChange}
                   required
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all"
-                  placeholder="Your name"
+                  placeholder={t.contact.form.namePlaceholder}
                 />
               </div>
 
               <div>
                 <label htmlFor="email" className="block text-sm font-semibold text-gray-700 mb-2">
-                  Email
+                  {t.contact.form.email}
                 </label>
                 <input
                   type="email"
@@ -99,13 +104,13 @@ export default function Contact() {
                   onChange={handleChange}
                   required
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all"
-                  placeholder="your.email@example.com"
+                  placeholder={t.contact.form.emailPlaceholder}
                 />
               </div>
 
               <div>
                 <label htmlFor="company" className="block text-sm font-semibold text-gray-700 mb-2">
-                  Company
+                  {t.contact.form.company}
                 </label>
                 <input
                   type="text"
@@ -114,13 +119,13 @@ export default function Contact() {
                   value={formData.company}
                   onChange={handleChange}
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all"
-                  placeholder="Your company name"
+                  placeholder={t.contact.form.companyPlaceholder}
                 />
               </div>
 
               <div>
                 <label htmlFor="message" className="block text-sm font-semibold text-gray-700 mb-2">
-                  Message
+                  {t.contact.form.message}
                 </label>
                 <textarea
                   id="message"
@@ -130,7 +135,7 @@ export default function Contact() {
                   required
                   rows={5}
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all resize-none"
-                  placeholder="Tell us about your project..."
+                  placeholder={t.contact.form.messagePlaceholder}
                 />
               </div>
 
@@ -138,7 +143,7 @@ export default function Contact() {
                 type="submit"
                 className="w-full bg-primary text-white px-8 py-4 rounded-full font-semibold hover:bg-primary-dark transition-colors transform hover:scale-105"
               >
-                Send Message
+                {t.contact.form.send}
               </button>
             </form>
           </div>
@@ -147,4 +152,3 @@ export default function Contact() {
     </section>
   );
 }
-

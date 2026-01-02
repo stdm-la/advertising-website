@@ -2,9 +2,14 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useLanguage } from '@/contexts/LanguageContext';
+import { translations } from '@/lib/translations';
+import LanguageSwitcher from './LanguageSwitcher';
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const { language } = useLanguage();
+  const t = translations[language];
 
   return (
     <header className="fixed top-0 w-full bg-white/95 backdrop-blur-sm shadow-sm z-50">
@@ -17,41 +22,45 @@ export default function Header() {
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8">
             <Link href="#services" className="text-gray-700 hover:text-primary transition-colors">
-              Services
+              {t.nav.services}
             </Link>
             <Link href="#portfolio" className="text-gray-700 hover:text-primary transition-colors">
-              Portfolio
+              {t.nav.portfolio}
             </Link>
             <Link href="#about" className="text-gray-700 hover:text-primary transition-colors">
-              About
+              {t.nav.about}
             </Link>
             <Link href="#contact" className="bg-primary text-white px-6 py-2 rounded-full hover:bg-primary-dark transition-colors">
-              Contact Us
+              {t.nav.contact}
             </Link>
+            <LanguageSwitcher />
           </div>
 
           {/* Mobile Menu Button */}
-          <button
-            className="md:hidden p-2"
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-            aria-label="Toggle menu"
-          >
-            <svg
-              className="w-6 h-6"
-              fill="none"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth="2"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
+          <div className="md:hidden flex items-center gap-4">
+            <LanguageSwitcher />
+            <button
+              className="p-2"
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              aria-label="Toggle menu"
             >
-              {isMenuOpen ? (
-                <path d="M6 18L18 6M6 6l12 12" />
-              ) : (
-                <path d="M4 6h16M4 12h16M4 18h16" />
-              )}
-            </svg>
-          </button>
+              <svg
+                className="w-6 h-6"
+                fill="none"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="2"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                {isMenuOpen ? (
+                  <path d="M6 18L18 6M6 6l12 12" />
+                ) : (
+                  <path d="M4 6h16M4 12h16M4 18h16" />
+                )}
+              </svg>
+            </button>
+          </div>
         </div>
 
         {/* Mobile Navigation */}
@@ -62,28 +71,28 @@ export default function Header() {
               className="block text-gray-700 hover:text-primary transition-colors"
               onClick={() => setIsMenuOpen(false)}
             >
-              Services
+              {t.nav.services}
             </Link>
             <Link
               href="#portfolio"
               className="block text-gray-700 hover:text-primary transition-colors"
               onClick={() => setIsMenuOpen(false)}
             >
-              Portfolio
+              {t.nav.portfolio}
             </Link>
             <Link
               href="#about"
               className="block text-gray-700 hover:text-primary transition-colors"
               onClick={() => setIsMenuOpen(false)}
             >
-              About
+              {t.nav.about}
             </Link>
             <Link
               href="#contact"
               className="block bg-primary text-white px-6 py-2 rounded-full hover:bg-primary-dark transition-colors text-center"
               onClick={() => setIsMenuOpen(false)}
             >
-              Contact Us
+              {t.nav.contact}
             </Link>
           </div>
         )}
@@ -91,4 +100,3 @@ export default function Header() {
     </header>
   );
 }
-
