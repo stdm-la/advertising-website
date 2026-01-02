@@ -1,29 +1,36 @@
+'use client';
+
+import { useLanguage } from '@/contexts/LanguageContext';
+import { translations } from '@/lib/translations';
+
 export default function Hero() {
+  const { language } = useLanguage();
+  const t = translations[language];
+
   return (
     <section className="relative min-h-screen flex items-center justify-center bg-gradient-to-br from-primary via-primary-light to-secondary pt-20">
       <div className="absolute inset-0 bg-black/20"></div>
       <div className="container mx-auto px-4 relative z-10">
         <div className="max-w-4xl mx-auto text-center text-white">
           <h1 className="text-5xl md:text-7xl font-bold mb-6 animate-fade-in">
-            Transform Your Brand
-            <span className="block text-secondary-light">Into a Story</span>
+            {t.hero.title}
+            <span className="block text-secondary-light">{t.hero.subtitle}</span>
           </h1>
           <p className="text-xl md:text-2xl mb-8 text-gray-100">
-            We craft compelling advertising campaigns that connect with your audience
-            and drive real results for your business.
+            {t.hero.description}
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
               href="#contact"
               className="bg-white text-primary px-8 py-4 rounded-full font-semibold hover:bg-gray-100 transition-colors transform hover:scale-105"
             >
-              Get Started
+              {t.hero.getStarted}
             </a>
             <a
               href="#portfolio"
               className="border-2 border-white text-white px-8 py-4 rounded-full font-semibold hover:bg-white/10 transition-colors"
             >
-              View Our Work
+              {t.hero.viewWork}
             </a>
           </div>
         </div>
@@ -46,4 +53,3 @@ export default function Hero() {
     </section>
   );
 }
-

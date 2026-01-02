@@ -1,57 +1,26 @@
-const portfolioItems = [
-  {
-    title: "Tech Startup Rebrand",
-    description: "Complete brand transformation for a fast-growing tech company",
-    category: "Brand Strategy",
-    image: "🚀",
-  },
-  {
-    title: "E-commerce Campaign",
-    description: "Multi-channel campaign that increased sales by 250%",
-    category: "Digital Marketing",
-    image: "🛍️",
-  },
-  {
-    title: "Food & Beverage Launch",
-    description: "Viral social media campaign for a new product launch",
-    category: "Social Media",
-    image: "🍔",
-  },
-  {
-    title: "Non-Profit Awareness",
-    description: "Award-winning campaign that raised awareness and donations",
-    category: "Creative Campaigns",
-    image: "❤️",
-  },
-  {
-    title: "B2B SaaS Growth",
-    description: "Strategic content marketing that doubled lead generation",
-    category: "Content Creation",
-    image: "💼",
-  },
-  {
-    title: "Fashion Brand Revival",
-    description: "Reimagined brand positioning for a heritage fashion label",
-    category: "Brand Strategy",
-    image: "👗",
-  },
-];
+'use client';
+
+import { useLanguage } from '@/contexts/LanguageContext';
+import { translations } from '@/lib/translations';
 
 export default function Portfolio() {
+  const { language } = useLanguage();
+  const t = translations[language];
+
   return (
     <section id="portfolio" className="py-20 bg-white">
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-            Our Portfolio
+            {t.portfolio.title}
           </h2>
           <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-            Discover the creative campaigns that have driven success for our clients
+            {t.portfolio.description}
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {portfolioItems.map((item, index) => (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          {t.portfolio.items.map((item, index) => (
             <div
               key={index}
               className="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-primary/10 to-secondary/10 p-8 hover:shadow-2xl transition-all duration-300 transform hover:scale-105"
@@ -77,4 +46,3 @@ export default function Portfolio() {
     </section>
   );
 }
-
