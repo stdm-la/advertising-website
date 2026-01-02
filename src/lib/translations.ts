@@ -3,7 +3,7 @@ export type Language = 'es' | 'en';
 export const translations = {
   es: {
     nav: {
-      services: 'Servicios',
+      products: 'Productos',
       portfolio: 'Portafolio',
       about: 'Nosotros',
       contact: 'Contáctanos',
@@ -15,9 +15,9 @@ export const translations = {
       getStarted: 'Comenzar',
       viewWork: 'Ver Nuestro Trabajo',
     },
-    services: {
-      title: 'Nuestros Servicios',
-      description: 'Ofrecemos una gama completa de servicios publicitarios para ayudar a que tu negocio prospere',
+    products: {
+      title: 'Nuestros Productos',
+      description: 'Ofrecemos una gama completa de productos publicitarios para ayudar a que tu negocio prospere',
       items: [
         {
           slug: 'publicidad-exterior',
@@ -231,7 +231,7 @@ export const translations = {
     },
     footer: {
       tagline: 'Transformando marcas a través de publicidad innovadora y campañas creativas.',
-      services: 'Servicios',
+      products: 'Productos',
       company: 'Empresa',
       connect: 'Conectar',
       rights: 'Todos los derechos reservados.',
@@ -239,7 +239,7 @@ export const translations = {
   },
   en: {
     nav: {
-      services: 'Services',
+      products: 'Products',
       portfolio: 'Portfolio',
       about: 'About',
       contact: 'Contact Us',
@@ -251,9 +251,9 @@ export const translations = {
       getStarted: 'Get Started',
       viewWork: 'View Our Work',
     },
-    services: {
-      title: 'Our Services',
-      description: 'We offer a full suite of advertising services to help your business thrive',
+    products: {
+      title: 'Our Products',
+      description: 'We offer a full suite of advertising products to help your business thrive',
       items: [
         {
           slug: 'publicidad-exterior',
@@ -467,7 +467,7 @@ export const translations = {
     },
     footer: {
       tagline: 'Transforming brands through innovative advertising and creative campaigns.',
-      services: 'Services',
+      products: 'Products',
       company: 'Company',
       connect: 'Connect',
       rights: 'All rights reserved.',

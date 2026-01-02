@@ -21,8 +21,8 @@ export default function Header() {
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8">
-            <Link href="#services" className="text-gray-700 hover:text-primary transition-colors">
-              {t.nav.services}
+            <Link href="#products" className="text-gray-700 hover:text-primary transition-colors">
+              {t.nav.products}
             </Link>
             <Link href="#portfolio" className="text-gray-700 hover:text-primary transition-colors">
               {t.nav.portfolio}
@@ -67,11 +67,11 @@ export default function Header() {
         {isMenuOpen && (
           <div className="md:hidden mt-4 pb-4 space-y-4">
             <Link
-              href="#services"
+              href="#products"
               className="block text-gray-700 hover:text-primary transition-colors"
               onClick={() => setIsMenuOpen(false)}
             >
-              {t.nav.services}
+              {t.nav.products}
             </Link>
             <Link
               href="#portfolio"
