@@ -22,19 +22,19 @@ export default function Footer() {
           <div>
             <h4 className="font-semibold mb-4">{t.footer.products}</h4>
             <ul className="space-y-2 text-gray-400">
-              <li><Link href="#products" className="hover:text-white transition-colors">{language === 'es' ? 'Publicidad Exterior' : 'Outdoor Advertising'}</Link></li>
-              <li><Link href="#products" className="hover:text-white transition-colors">{language === 'es' ? 'Señalización' : 'Signage'}</Link></li>
-              <li><Link href="#products" className="hover:text-white transition-colors">{language === 'es' ? 'Material Promocional' : 'Promotional Materials'}</Link></li>
-              <li><Link href="#products" className="hover:text-white transition-colors">{language === 'es' ? 'Diseño de Empaques' : 'Packaging Design'}</Link></li>
+              <li><Link href="/#products" className="hover:text-white transition-colors">{language === 'es' ? 'Publicidad Exterior' : 'Outdoor Advertising'}</Link></li>
+              <li><Link href="/#products" className="hover:text-white transition-colors">{language === 'es' ? 'Señalización' : 'Signage'}</Link></li>
+              <li><Link href="/#products" className="hover:text-white transition-colors">{language === 'es' ? 'Material Promocional' : 'Promotional Materials'}</Link></li>
+              <li><Link href="/#products" className="hover:text-white transition-colors">{language === 'es' ? 'Diseño de Empaques' : 'Packaging Design'}</Link></li>
             </ul>
           </div>
 
           <div>
             <h4 className="font-semibold mb-4">{t.footer.company}</h4>
             <ul className="space-y-2 text-gray-400">
-              <li><Link href="#about" className="hover:text-white transition-colors">{t.nav.about}</Link></li>
-              <li><Link href="#portfolio" className="hover:text-white transition-colors">{t.nav.portfolio}</Link></li>
-              <li><Link href="#contact" className="hover:text-white transition-colors">{t.nav.contact}</Link></li>
+              <li><Link href="/#about" className="hover:text-white transition-colors">{t.nav.about}</Link></li>
+              <li><Link href="/#portfolio" className="hover:text-white transition-colors">{t.nav.portfolio}</Link></li>
+              <li><Link href="/#contact" className="hover:text-white transition-colors">{t.nav.contact}</Link></li>
             </ul>
           </div>
 
