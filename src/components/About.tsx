@@ -1,5 +1,6 @@
 'use client';
 
+import ImageWithFallback from './ImageWithFallback';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { translations } from '@/lib/translations';
 
@@ -21,6 +22,16 @@ export default function About() {
           </div>
 
           <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div className="relative h-96 rounded-2xl overflow-hidden shadow-2xl">
+              <ImageWithFallback
+                src="/images/about/about-team.jpg"
+                alt="Our team"
+                fill
+                className="object-cover"
+                sizes="(max-width: 768px) 100vw, 50vw"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-gray-900/50 to-transparent"></div>
+            </div>
             <div>
               <h3 className="text-3xl font-bold mb-4 text-secondary-light">
                 {t.about.storyTitle}

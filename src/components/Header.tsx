@@ -21,16 +21,16 @@ export default function Header() {
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8">
-            <Link href="#products" className="text-gray-700 hover:text-primary transition-colors">
+            <Link href="/#products" className="text-gray-700 hover:text-primary transition-colors">
               {t.nav.products}
             </Link>
-            <Link href="#portfolio" className="text-gray-700 hover:text-primary transition-colors">
+            <Link href="/#portfolio" className="text-gray-700 hover:text-primary transition-colors">
               {t.nav.portfolio}
             </Link>
-            <Link href="#about" className="text-gray-700 hover:text-primary transition-colors">
+            <Link href="/#about" className="text-gray-700 hover:text-primary transition-colors">
               {t.nav.about}
             </Link>
-            <Link href="#contact" className="bg-primary text-white px-6 py-2 rounded-full hover:bg-primary-dark transition-colors">
+            <Link href="/#contact" className="bg-primary text-white px-6 py-2 rounded-full hover:bg-primary-dark transition-colors">
               {t.nav.contact}
             </Link>
             <LanguageSwitcher />
@@ -67,28 +67,28 @@ export default function Header() {
         {isMenuOpen && (
           <div className="md:hidden mt-4 pb-4 space-y-4">
             <Link
-              href="#products"
+              href="/#products"
               className="block text-gray-700 hover:text-primary transition-colors"
               onClick={() => setIsMenuOpen(false)}
             >
               {t.nav.products}
             </Link>
             <Link
-              href="#portfolio"
+              href="/#portfolio"
               className="block text-gray-700 hover:text-primary transition-colors"
               onClick={() => setIsMenuOpen(false)}
             >
               {t.nav.portfolio}
             </Link>
             <Link
-              href="#about"
+              href="/#about"
               className="block text-gray-700 hover:text-primary transition-colors"
               onClick={() => setIsMenuOpen(false)}
             >
               {t.nav.about}
             </Link>
             <Link
-              href="#contact"
+              href="/#contact"
               className="block bg-primary text-white px-6 py-2 rounded-full hover:bg-primary-dark transition-colors text-center"
               onClick={() => setIsMenuOpen(false)}
             >

@@ -1,5 +1,6 @@
 'use client';
 
+import ImageWithFallback from '@/components/ImageWithFallback';
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -47,8 +48,18 @@ export default function ProductPage() {
   return (
     <div className="min-h-screen bg-white">
       {/* Header Section */}
-      <section className="bg-gradient-to-br from-primary via-primary-light to-secondary text-white py-32 pt-40">
-        <div className="container mx-auto px-4">
+      <section className="relative bg-gradient-to-br from-primary via-primary-light to-secondary text-white py-32 pt-40 overflow-hidden">
+        <div className="absolute inset-0 z-0">
+          <ImageWithFallback
+            src={`/images/products/${slug}.jpg`}
+            alt={product.title}
+            fill
+            className="object-cover opacity-30"
+            sizes="100vw"
+          />
+          <div className="absolute inset-0 bg-gradient-to-br from-primary/90 via-primary-light/80 to-secondary/90"></div>
+        </div>
+        <div className="container mx-auto px-4 relative z-10">
           <Link
             href="/#products"
             className="inline-flex items-center text-white/90 hover:text-white mb-6 transition-colors"
@@ -92,6 +103,41 @@ export default function ProductPage() {
                 </div>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Gallery Section */}
+      <section className="py-20 bg-white">
+        <div className="container mx-auto px-4">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+            <div className="relative h-64 rounded-xl overflow-hidden shadow-lg">
+              <ImageWithFallback
+                src={`/images/products/${slug}-1.jpg`}
+                alt={`${product.title} example 1`}
+                fill
+                className="object-cover hover:scale-110 transition-transform duration-300"
+                sizes="(max-width: 768px) 100vw, 33vw"
+              />
+            </div>
+            <div className="relative h-64 rounded-xl overflow-hidden shadow-lg">
+              <ImageWithFallback
+                src={`/images/products/${slug}-2.jpg`}
+                alt={`${product.title} example 2`}
+                fill
+                className="object-cover hover:scale-110 transition-transform duration-300"
+                sizes="(max-width: 768px) 100vw, 33vw"
+              />
+            </div>
+            <div className="relative h-64 rounded-xl overflow-hidden shadow-lg">
+              <ImageWithFallback
+                src={`/images/products/${slug}-3.jpg`}
+                alt={`${product.title} example 3`}
+                fill
+                className="object-cover hover:scale-110 transition-transform duration-300"
+                sizes="(max-width: 768px) 100vw, 33vw"
+              />
+            </div>
           </div>
         </div>
       </section>
