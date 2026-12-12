@@ -1,82 +1,111 @@
 # Advertising Company Website
 
-A modern, professional commercial website for an advertising agency built with Next.js 14, TypeScript, and Tailwind CSS.
+Public GitHub repository for a bilingual marketing site. The interface copy brands the business as **CreativeAds** ("Creative Ads Agency") and describes physical advertising in Costa Rica: outdoor advertising, signage, promotional print, packaging, point of sale, vehicle wraps, and event installations. Copy is Spanish and English (`src/lib/translations.ts`). The default language in code is Spanish.
 
-## Features
+The repository belongs to the GitHub organization [`stdm-la`](https://github.com/stdm-la). The site source does not mention STDM. STDM (stdm-la.com, Costa Rica) works in IT, Digital Marketing, and Technical Support. How this CreativeAds site relates to those verticals is **TBD: to be confirmed by STDM**.
 
-- 🚀 **Next.js 14** with App Router
-- 💻 **TypeScript** for type safety
-- 🎨 **Tailwind CSS** for modern styling
-- 📱 **Fully Responsive** design
-- ⚡ **Fast Performance** with optimized builds
-- 🎯 **SEO Optimized** with metadata
+| Fact | Source |
+| --- | --- |
+| GitHub description | "Advertising Company Website" |
+| Visibility | Public |
+| Default branch | `main` |
+| License | None set on the repository |
+| Package version | `0.1.0` in `package.json` (`"private": true`, so npm will not publish the package) |
+| Clone URL | `https://github.com/stdm-la/advertising-website.git` |
 
-## Sections
+## Stack
 
-- **Hero Section** - Eye-catching landing with call-to-action
-- **Services** - Showcase of advertising services
-- **Portfolio** - Gallery of past campaigns and work
-- **About** - Company story and statistics
-- **Contact** - Contact form and information
+From `package.json` and `package-lock.json`:
 
-## Getting Started
+- **Next.js 14** with the App Router (`src/app`). Declared range `^14.1.0`. Locked version **14.2.35**. `next.config.mjs` exports an empty config.
+- **React 18** and **React DOM 18** (`^18.2.0`).
+- **TypeScript** (`^5.3.3`). `tsconfig.json` sets `strict: true` and maps `@/*` to `./src/*`.
+- **Tailwind CSS 3** (`^3.4.1`) with PostCSS and Autoprefixer (`tailwind.config.ts`, `postcss.config.mjs`).
+- **ESLint 8** with `eslint-config-next` (`^14.1.0`). `.eslintrc.json` extends `next/core-web-vitals`.
+- **Inter** (Google font), loaded in `src/app/layout.tsx`.
 
-### Prerequisites
+`package.json` has no `engines` field. There is no `.nvmrc` or `.node-version`. The locked `next@14.2.35` entry declares `"node": ">=18.17.0"`.
 
-- Node.js 18+ installed
-- npm or yarn package manager
+The committed lockfile is `package-lock.json` (lockfileVersion 3). There is no `yarn.lock` or `pnpm-lock.yaml`.
 
-### Installation
+## Status
 
-1. Install dependencies:
+**Demo.** Evidence from the repository and its history:
+
+- The app is a complete marketing page plus a product route, with translations and images under `public/images/`. `package.json` version is `0.1.0`.
+- GitHub `archived` is false. Branch protection on `main` is off (`protected: false`).
+- History runs from the initial commit `a4dbfb7` (2026-01-01T18:55:21-06:00, Oscar Aleman) through `f00bf26` (author date 2026-01-12T22:24:48-06:00, which is 2026-01-13T04:24:48Z, "Add images and replace señalizacion with rotulación"). The GitHub repository `created_at` is 2026-01-02T00:53:44Z and `pushed_at` is 2026-01-13T04:25:02Z. `f00bf26` is the tip of `main`.
+- There is no `.github` directory and the repository has no GitHub Actions workflows.
+- There is no test script and no `*.test` / `*.spec` files.
+- `src/components/Contact.tsx` handles submit by calling `preventDefault`, logging the payload, and showing `alert(...)`. No request leaves the browser.
+- Footer social links in `src/components/Footer.tsx` use `href="#"`.
+- No deploy file is in the tree (`amplify.yml`, `vercel.json`, `netlify.toml`, `Dockerfile`, or a workflow).
+
+Where the site is hosted is **TBD: to be confirmed by STDM**. The GitHub repository `homepage` field is `https://main.do8d5t8bojpve.amplifyapp.com/`. That field is not backed by a deploy config in this repo, so this README does not treat the URL as a confirmed host.
+
+## Install, run, and lint
+
+These are the scripts in `package.json`, plus `npm install` because `package-lock.json` is committed. There is no `test` script.
+
 ```bash
 npm install
+npm run dev    # next dev
+npm run build  # next build
+npm start      # next start
+npm run lint   # next lint
 ```
 
-2. Run the development server:
-```bash
-npm run dev
-```
+`npm run dev` runs `next dev` with no port flag. The dev server prints its local URL. The previous README told readers to open [http://localhost:3000](http://localhost:3000), which is the port Next.js uses when 3000 is free.
 
-3. Open [http://localhost:3000](http://localhost:3000) in your browser
+No source file reads `process.env`. No `.env` file is committed. `.gitignore` ignores `.env*.local`.
 
-### Build for Production
+Details and the production-start sequence: [docs/processes/local-setup.md](docs/processes/local-setup.md).
 
-```bash
-npm run build
-npm start
-```
+## What the app contains
 
-## Project Structure
+- **Home** (`src/app/page.tsx`): Hero, Products, Portfolio, About, Contact. `src/app/layout.tsx` wraps them with `Header`, `Footer`, and `LanguageProvider`.
+- **Product route** `src/app/products/[slug]/page.tsx`: a client page. It loads the product with `getProductBySlug` from `src/lib/products.ts`. Slugs in `src/lib/translations.ts` are Spanish: `publicidad-exterior`, `rotulacion`, `material-promocional`, `diseno-empaques`, `publicidad-impresa`, `diseno-punto-venta`, `vinilos-vehiculares`, `instalaciones-eventos`. `getAllProductSlugs()` is exported and unused.
+- **Language**: initial state `'es'` in `src/contexts/LanguageContext.tsx`, and `<html lang="es">` in the layout. `LanguageSwitcher` stores `es` or `en` in `localStorage` under the key `language`.
+- **Metadata** in `src/app/layout.tsx`: title `Creative Ads Agency - Transform Your Brand`.
+- **Colors** in `tailwind.config.ts`: `primary` `#0066FF`, `secondary` `#FF6B35`.
+- **Images**: `public/images/README.md` describes `hero/`, `products/`, `portfolio/`, and `about/`. Files currently in git are `hero/hero-bg.jpg`, `about/about-team.jpg`, and product photos for `publicidad-exterior` and `rotulacion` (base image plus `-1`, `-2`, and `-3`). `ImageWithFallback` wraps `next/image`. Its own comment says a missing file shows the broken-image state.
+
+Contact strings in the translations: address `San José, Costa Rica`; emails `hola@creativeads.cr` (Spanish) and `hello@creativeads.cr` (English); phone `+506 2222-0000`. Whether those contacts are operational is **TBD: to be confirmed by STDM**.
+
+## Project structure
 
 ```
 src/
 ├── app/
-│   ├── layout.tsx      # Root layout
-│   ├── page.tsx        # Home page
-│   └── globals.css     # Global styles
-└── components/
-    ├── Header.tsx      # Navigation header
-    ├── Footer.tsx      # Footer component
-    ├── Hero.tsx        # Hero section
-    ├── Services.tsx    # Services section
-    ├── Portfolio.tsx   # Portfolio section
-    ├── About.tsx       # About section
-    └── Contact.tsx     # Contact section
+│   ├── globals.css
+│   ├── layout.tsx
+│   ├── page.tsx
+│   └── products/[slug]/page.tsx
+├── components/
+│   ├── About.tsx
+│   ├── Contact.tsx
+│   ├── Footer.tsx
+│   ├── Header.tsx
+│   ├── Hero.tsx
+│   ├── ImageWithFallback.tsx
+│   ├── LanguageSwitcher.tsx
+│   ├── Portfolio.tsx
+│   └── Products.tsx
+├── contexts/
+│   └── LanguageContext.tsx
+└── lib/
+    ├── products.ts
+    └── translations.ts
+public/images/
+tailwind.config.ts
+postcss.config.mjs
+next.config.mjs
 ```
 
-## Customization
+The previous README listed `Services.tsx`. That component was removed when the UI was renamed from services to products (commits `0a7746a` and `6051ab2`, 2026-01-01).
 
-- Update colors in `tailwind.config.ts`
-- Modify content in component files
-- Replace placeholder images and icons
-- Customize metadata in `src/app/layout.tsx`
+## Documentation
 
-## Technologies
+Process index: [docs/processes.md](docs/processes.md).
 
-- Next.js 14
-- React 18
-- TypeScript
-- Tailwind CSS
-- ESLint
-
+Spanish mirror of this file: [README.es.md](README.es.md).
